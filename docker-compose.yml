@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "5050:5050"
+    environment:
+      - PORT=5050
+      - MONGO_URI=mongodb://db:27017/taskmanager
+      - JWT_SECRET=docker_secret_jwt_key_should_be_long_and_complex_12345
+      - JWT_EXPIRES_IN=1d
+      - NODE_ENV=production
+      - CORS_ORIGIN=*
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
