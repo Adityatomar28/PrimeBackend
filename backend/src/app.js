@@ -89,8 +89,8 @@ app.get('/health', (req, res) => {
 app.use('/api/v1', rootRouter);
 
 // 10. Static Frontend files (served on / in production or if folder exists)
-const distPath = path.join(__dirname, '../frontend/dist');
-const legacyPath = path.join(__dirname, '../frontend');
+const distPath = path.join(__dirname, '../../frontend/dist');
+const legacyPath = path.join(__dirname, '../../frontend');
 const frontendPath = fs.existsSync(distPath) ? distPath : legacyPath;
 
 app.use(express.static(frontendPath));

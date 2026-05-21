@@ -37,21 +37,26 @@ PRIME is a complete, production-ready MERN Task Management application featuring
 
 ## Folder Architecture
 
-The project strictly follows a scalable structure separating concerns:
+The project strictly follows a scalable monorepo structure separating backend and frontend concerns:
 
-### Backend Structure (`/src`)
+### Backend Structure (`/backend`)
 ```text
-src/
- ├── config/          # DB connections, environment validation, swagger specs
- ├── controllers/     # MVC controller routers (Auth & Task operations)
- ├── middlewares/     # Auth checks, RBAC validations, Error handlers
- ├── models/          # Mongoose database models (User & Task schemas)
- ├── routes/          # API route registries (endpoints mappings)
- ├── services/        # Business logic services (hashing, query builders)
- ├── validations/     # Input validators schemas (express-validator rules)
- ├── utils/           # Helper classes, error envelopes, system constants
- ├── app.js           # Express App registrations
- └── server.js        # Boot entry point
+backend/
+ ├── src/
+ │    ├── config/      # DB connections, environment validation, swagger specs
+ │    ├── controllers/ # MVC controller routers (Auth & Task operations)
+ │    ├── middlewares/ # Auth checks, RBAC validations, Error handlers
+ │    ├── models/      # Mongoose database models (User & Task schemas)
+ │    ├── routes/      # API route registries (endpoints mappings)
+ │    ├── services/    # Business logic services (hashing, query builders)
+ │    ├── validations/ # Input validators schemas (express-validator rules)
+ │    ├── utils/       # Helper classes, error envelopes, system constants
+ │    ├── app.js       # Express App registrations
+ │    └── server.js    # Boot entry point
+ ├── .env              # Backend environment variables
+ ├── Dockerfile        # Production Docker configuration
+ ├── package.json      # Backend dependencies and scripts
+ └── prime-taskmanager.postman_collection.json # API collection for Postman
 ```
 
 ### Frontend Structure (`/frontend`)
@@ -84,7 +89,7 @@ frontend/
 
 ## Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the [backend](file:///Users/aditya/Desktop/Prime/backend) directory:
 
 ```env
 # Server Configuration
@@ -107,42 +112,36 @@ CORS_ORIGIN=*
 ## Quick Start Instructions
 
 ### Prerequisites
-- Node.js (v16+)
+- Node.js (v18+)
 - MongoDB running locally (default port `27017`) or Atlas URI string.
 
 ### 1. Installation
-Install root backend and frontend dependencies:
+Install root coordinating dependencies, backend, and frontend dependencies with one command:
 
 ```bash
-# Install backend dependencies
-npm install
-
-# Install frontend dependencies
-cd frontend
-npm install
-cd ..
+npm run install:all
 ```
 
 ### 2. Running the Application (Development Mode)
-Boot both the Node.js API server and the React Vite dev server concurrently:
+Boot both the Node.js API server and the React Vite dev server concurrently from the root directory:
 
 ```bash
-# Starts Express on http://localhost:5050 and Vite on http://localhost:3000
+# Starts Express on http://localhost:5050 and Vite on http://localhost:3000 (or 3001 if port is busy)
 npm run dev
 ```
 
-*   **Frontend Dashboard**: Open `http://localhost:3000`
-*   **Backend Server**: Serves on `http://localhost:5050`
-*   **System Health Check**: Call `http://localhost:5050/api/v1/health`
+*   **Frontend Dashboard**: Open `http://localhost:3000` (or `http://localhost:3001`)
+*   **Backend API**: Serves on `http://localhost:5050`
+*   **System Health Check**: Call `http://localhost:5050/health`
 
 ### 3. Production Deployment Build
 Compile React assets and serve them statically via the Express backend:
 
 ```bash
 # Compiles React JSX and Tailwind static bundles
-npm run --prefix frontend build
+npm run build:frontend
 
-# Starts production Express server on port 5050 (serves compiled React from /dist)
+# Starts production Express server from the root directory
 npm start
 ```
 
@@ -222,6 +221,6 @@ docker-compose up --build
 
 ## Postman API Collection
 The workspace includes a complete Postman collection for manual test runs:
-[prime-taskmanager.postman_collection.json](file:///Users/aditya/Desktop/Prime/prime-taskmanager.postman_collection.json)
+[prime-taskmanager.postman_collection.json](file:///Users/aditya/Desktop/Prime/backend/prime-taskmanager.postman_collection.json)
 
 Import the file into Postman, configure the environment base URL to `http://localhost:5050/api/v1`, and login to automatically set environment JWT variables for subsequent requests.

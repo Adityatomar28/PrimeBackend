@@ -1,33 +1,16 @@
 {
-  "name": "prime-task-manager",
+  "name": "prime-monorepo",
   "version": "1.0.0",
-  "description": "Production ready Task Management System with Node.js, Express, MongoDB and a stunning glassmorphic Vanilla JS frontend.",
-  "type": "module",
-  "main": "src/server.js",
+  "private": true,
   "scripts": {
-    "start": "node src/server.js",
-    "dev:backend": "nodemon src/server.js",
+    "dev:backend": "npm run --prefix backend dev",
     "dev:frontend": "npm run --prefix frontend dev",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-mongo-sanitize": "^2.2.0",
-    "express-rate-limit": "^7.2.0",
-    "express-validator": "^7.0.1",
-    "helmet": "^7.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.3.1",
-    "morgan": "^1.10.0",
-    "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^5.0.0"
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "start": "npm start --prefix backend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "build:frontend": "npm run --prefix frontend build"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "lite-server": "^2.6.1",
-    "nodemon": "^3.1.0"
+    "concurrently": "^8.2.2"
   }
 }

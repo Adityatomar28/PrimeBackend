@@ -20,3 +20,6 @@ Thumbs.db
 # Optional IDE configurations
 .vscode/
 .idea/
+
+# Build directories
+dist/
